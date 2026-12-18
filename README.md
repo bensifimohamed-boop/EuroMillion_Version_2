@@ -12,7 +12,7 @@ Application [Streamlit](https://streamlit.io) qui analyse l'historique officiel 
 - Fréquences des numéros et des étoiles, test du khi-deux d'uniformité.
 - Associations entre numéros et entre étoiles (tableaux et matrice de chaleur).
 - Retards (nombre de tirages depuis la dernière apparition).
-- Générateur de grilles (aléatoire, pondéré, équilibré) avec pénalité de popularité.
+- Générateur de grilles (aléatoire, pondéré, équilibré) avec pénalité de popularité, et option « anti-partage » à cocher qui garde les grilles les moins jouées.
 - Générateur multi-critères.
 - Backtests chronologiques (simple et multi-périodes) avec score z pour savoir si un écart dépasse le hasard.
 

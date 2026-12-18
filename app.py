@@ -950,6 +950,18 @@ avoid_historical = st.checkbox(
     value=True,
 )
 
+anti_share = st.checkbox(
+    "Mode anti-partage : privilégier les grilles peu jouées par les autres",
+    value=False,
+    help=(
+        "Pour chaque grille, 200 grilles candidates sont tirées et la moins "
+        "populaire est gardée (numéros au-dessus de 31, pas de 7 ni de 11, "
+        "pas de suite, pas de recopie du dernier tirage, étoiles hautes). "
+        "Les chances de gagner sont exactement les mêmes, mais en cas de gain, "
+        "il est moins souvent partagé avec d'autres joueurs."
+    ),
+)
+
 if st.button("Générer les grilles", type="primary"):
     generated = []
     seen_grids = set()
@@ -973,11 +985,19 @@ if st.button("Générer les grilles", type="primary"):
     ):
         attempts += 1
 
-        grid = generator.grid(
-            weighted=weighted_generation,
-            balanced_parity=balanced_parity,
-            balanced_ranges=balanced_ranges,
-        )
+        if anti_share:
+            grid = generator.anti_share_grid(
+                weighted=weighted_generation,
+                balanced_parity=balanced_parity,
+                balanced_ranges=balanced_ranges,
+                last_draw=last_draw_numbers,
+            )
+        else:
+            grid = generator.grid(
+                weighted=weighted_generation,
+                balanced_parity=balanced_parity,
+                balanced_ranges=balanced_ranges,
+            )
 
         numbers = tuple(sorted(grid[:5]))
         stars = tuple(sorted(grid[5:]))

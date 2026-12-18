@@ -261,6 +261,19 @@ class GridGenerator:
         stars = self._pick(12, 2, self.star_w, weighted)
         return [int(x) for x in numbers] + [int(x) for x in stars]
 
+    def anti_share_grid(self, weighted=True, balanced_parity=False,
+                        balanced_ranges=False, last_draw=None, candidates=200):
+        """Option « anti-partage » : tire `candidates` grilles avec les mêmes
+        réglages et garde la moins populaire (pénalité la plus faible).
+        Même probabilité de gagner, mais gain moins souvent partagé."""
+        best_penalty, best_grid = None, None
+        for _ in range(candidates):
+            grid = self.grid(weighted, balanced_parity, balanced_ranges)
+            penalty = popularity_penalty(grid[:5], grid[5:], last_draw)
+            if best_penalty is None or penalty < best_penalty:
+                best_penalty, best_grid = penalty, grid
+        return best_grid
+
 
 def historical_keys(draws):
     """Clés (5 numéros triés + 2 étoiles triées), même format que les grilles.
